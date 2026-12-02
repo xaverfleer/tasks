@@ -14,10 +14,12 @@ spec:
       labels:
         app: tasks-app
     spec:
+      imagePullSecrets:
+        - name: artifact-registry-secret
       containers:
         - name: tasks-app
-          image: tasks:latest
-          imagePullPolicy: Never
+          image: europe-west6-docker.pkg.dev/xav-tasks-project/tasks-docker-repo/tasks:latest
+          imagePullPolicy: Always
           ports:
             - containerPort: 8080
           resources:
