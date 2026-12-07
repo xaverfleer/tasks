@@ -6,3 +6,5 @@ setup:
 	  --docker-username=_json_key \
 	  --docker-password="$(cat key.json)"
 	kubectl apply -f deploy/k8s/tasks-app.yaml -f deploy/k8s/service.yaml
+build-image:
+	./mvnw spring-boot:build-image -Dspring-boot.build-image.imageName=tasks:latest
