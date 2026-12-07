@@ -13,3 +13,10 @@ jobs:
 
       - name: Run build-image target
         run: make build-image
+
+      - name: Push to registry
+        run:
+          |
+          docker image tag tasks:latest europe-west6-docker.pkg.dev/xav-tasks-project/tasks-docker-repo/tasks:latest
+          docker push europe-west6-docker.pkg.dev/xav-tasks-project/tasks-docker-repo/tasks:latest
+          
