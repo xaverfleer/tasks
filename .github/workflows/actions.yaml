@@ -28,6 +28,6 @@ jobs:
 
       - name: Push to Google Cloud registry
         run: |
-          gcloud auth configure-docker europe-west6-docker.pkg.dev --quiet
+          gcloud auth configure-docker europe-west6-docker.pkg.dev
           docker image tag tasks:latest europe-west6-docker.pkg.dev/xav-tasks-project/tasks-docker-repo/tasks:latest
           docker push europe-west6-docker.pkg.dev/xav-tasks-project/tasks-docker-repo/tasks:latest
