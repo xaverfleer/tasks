@@ -47,4 +47,5 @@ jobs:
         with:
           repository: xaverfleer/tasks-gitops
           event-type: update-deployment-manifest
-          token: ${{ steps.app-token.outputs.token }}
+          # token: ${{ steps.app-token.outputs.token }}
+          token: ${{ secrets.GITOPS_TOKEN }}
