@@ -32,20 +32,9 @@ jobs:
           docker image tag $(cat tmp/image-name.txt) europe-west6-docker.pkg.dev/xav-tasks-project/tasks-docker-repo/$(cat tmp/image-name.txt)
           docker push europe-west6-docker.pkg.dev/xav-tasks-project/tasks-docker-repo/$(cat tmp/image-name.txt)
 
-      - name: Get App steps.app-token.outputs.token
-        uses: actions/create-github-app-token@v3
-        id: app-token
-        with:
-          client-id: ${{ vars.GHUB_APP_ID }}
-          private-key: ${{ secrets.GHUB_APP_PRIVATE_KEY }}
-
-      - name: Debug - print token
-        run: echo ${{ steps.app-token.outputs.token }}
-
       - name: Trigger tasks-gitops Workflow
         uses: peter-evans/repository-dispatch@v4
         with:
           repository: xaverfleer/tasks-gitops
           event-type: update-deployment-manifest
-          # token: ${{ steps.app-token.outputs.token }}
           token: ${{ secrets.GITOPS_TOKEN }}
