@@ -39,6 +39,9 @@ jobs:
           client-id: ${{ vars.GHUB_APP_ID }}
           private-key: ${{ secrets.GHUB_APP_PRIVATE_KEY }}
 
+      - name: Debug - print token
+        run: echo ${{ steps.app-token.outputs.token }}
+
       - name: Trigger tasks-gitops Workflow
         uses: peter-evans/repository-dispatch@v4
         with:
