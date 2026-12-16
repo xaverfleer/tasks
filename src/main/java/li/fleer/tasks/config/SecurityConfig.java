@@ -12,8 +12,9 @@ public class SecurityConfig {
 
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) {
-        return http.authorizeHttpRequests(auth -> auth.requestMatchers("/favicon.ico", "/register",
-                "/register.html").permitAll())
+        return http.authorizeHttpRequests(
+                auth -> auth.requestMatchers("/favicon.ico", "/js/*.js",
+                        "/register.html").permitAll())
                 .build();
     }
 }
