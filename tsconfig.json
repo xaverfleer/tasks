@@ -1,0 +1,8 @@
+{
+  "include": ["src/main/resources/ts"],
+  "compilerOptions": {
+    "target": "esnext",
+    "rootDir": "src/main/resources/ts",
+    "outDir": "src/main/resources/static/js"
+  }
+}
