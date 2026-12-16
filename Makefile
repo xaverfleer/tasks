@@ -1,5 +1,4 @@
 build-image:
 	mkdir -p ./tmp;
-	echo $$(git rev-parse --short=10 HEAD) > tmp/image-tag.txt
-	echo tasks:$$(cat ./tmp/image-tag.txt) > tmp/image-name.txt
+	echo tasks:$$(git rev-parse --short=10 HEAD) > tmp/image-name.txt
 	./mvnw spring-boot:build-image -Dspring-boot.build-image.imageName=$$(cat ./tmp/image-name.txt)
